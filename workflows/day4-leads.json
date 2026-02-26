@@ -1,0 +1,408 @@
+{
+  "name": "My workflow 4",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "test2",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1296,
+        -208
+      ],
+      "id": "70091bab-e215-4b50-b874-ec8b20e1feb4",
+      "name": "Webhook",
+      "webhookId": "cdc58587-3867-48ec-867e-a6d02f556db0"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d4582fa1-5aaf-49ed-8a31-ddf0ecdb832a",
+              "name": "=name",
+              "value": "={{$json.body.name}}",
+              "type": "string"
+            },
+            {
+              "id": "e2cb350b-2b6a-43e8-bc9d-d4fcfe5a0f59",
+              "name": "=email",
+              "value": "={{$json.body.email}}",
+              "type": "string"
+            },
+            {
+              "id": "b89019ec-48b6-43ac-80b6-a7464fed11f9",
+              "name": "=budget",
+              "value": "={{ Number($json.body.budget) }}",
+              "type": "number"
+            },
+            {
+              "id": "e26c646a-8c9f-4799-bbb0-c19b8d503d73",
+              "name": "location",
+              "value": "={{$json.body.location}}",
+              "type": "string"
+            },
+            {
+              "id": "997420b5-bbe7-4c64-b960-8b6adc438566",
+              "name": "score",
+              "value": "={{\n  ($json.body.budget > 200000 ? 50 : 10)\n  + ($json.body.location === \"Dhaka\" ? 20 : 0)\n}}",
+              "type": "number"
+            },
+            {
+              "id": "fab6a2d3-4d83-4e32-8266-45d9bfffa736",
+              "name": "priority",
+              "value": "={{\n  (\n    ($json.body.budget > 200000 ? 50 : 10)\n    + ($json.body.location === \"Dhaka\" ? 20 : 0)\n  ) >= 70\n    ? \"Hot\"\n    : (\n        ($json.body.budget > 200000 ? 50 : 10)\n        + ($json.body.location === \"Dhaka\" ? 20 : 0)\n      ) >= 50\n    ? \"Warm\"\n    : \"Cold\"\n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1120,
+        -208
+      ],
+      "id": "b2b3b7c1-f40b-4de6-8eb8-0c37dde639d1",
+      "name": "Set"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1HSrVBY5IrXKXG4XqpalpiPZgR2Xb4431KFrVdVk-4Wg",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Lead Generation",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{$json.name}}",
+            "email": "={{$json.email}}",
+            "budget": "={{$json.budget}}",
+            "location": "={{$json.location}}",
+            "score": "={{$json.score}}",
+            "priority": "={{$json.priority}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -848,
+        -336
+      ],
+      "id": "4dd00bc4-6404-45ed-979c-3755ef031409",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OuzlC9qRwIEwSx31",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "ahsankarim883@gmail.com ",
+        "subject": "={{$json.name}}",
+        "message": "=Lead {{$json.name}} has budget {{$json.budget}} in {{$json.location}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -512,
+        -96
+      ],
+      "id": "6faf6927-803c-4e80-b579-3a49492ce4be",
+      "name": "Send a message",
+      "webhookId": "37336f3a-2b0a-4392-9f19-0503b2406ebd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "IX8QkLcvtZeMTzAd",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 10,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -192,
+        160
+      ],
+      "id": "0f8df476-877f-4b6d-afd9-f9a2e5659491",
+      "name": "Wait",
+      "webhookId": "49210080-e451-4a20-b062-74b0cde77ed3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "98cbedf9-0626-47bf-8f27-0d6b8e507b6a",
+              "leftValue": "={{$json.priority}}",
+              "rightValue": "=Hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -848,
+        -80
+      ],
+      "id": "8607a81a-85d0-42a7-bc94-23a6d64c1733",
+      "name": "IF Hot"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "bdac26f9-5134-43aa-b98d-3930bc81c405",
+              "leftValue": "={{$json.priority}}",
+              "rightValue": "=Warm",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -512,
+        176
+      ],
+      "id": "7ff7fdc9-a82c-4d71-9f2a-20269163fe70",
+      "name": "If warm"
+    },
+    {
+      "parameters": {
+        "sendTo": "ahsankarim883@gmail.com ",
+        "subject": "=Warm Lead Follow-up",
+        "message": "=“Hello {{$json.name}}, following up…”",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        80,
+        160
+      ],
+      "id": "d5dde7a2-d158-4be3-bd20-b4c1da4eface",
+      "name": "Send a message1",
+      "webhookId": "37336f3a-2b0a-4392-9f19-0503b2406ebd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "IX8QkLcvtZeMTzAd",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "IF Hot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "IF Hot": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If warm",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If warm": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "cf71fdd5-e420-4b19-88a8-327e2954fb50",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0138fbd672e038e4bf73f0e212e915b4fde428a6ff6e553f3a6ceae9e7983a19"
+  },
+  "id": "vvTsHqcMRjgAVnAP",
+  "tags": []
+}
